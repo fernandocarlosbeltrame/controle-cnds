@@ -65,6 +65,10 @@ Para compartilhar o sistema com outras pessoas, envie o executável e combine um
 - banco em pasta compartilhada para uso simples em equipe;
 - banco central como SQL Server ou PostgreSQL para uma versão mais profissional.
 
+## Licença
+
+Este projeto está licenciado sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE).
+
 ## Status do Projeto
 
 Projeto em evolução. Próximos passos possíveis:
