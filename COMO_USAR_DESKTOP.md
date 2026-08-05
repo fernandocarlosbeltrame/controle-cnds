@@ -1,54 +1,57 @@
-# Controle de CNDs - Versão Desktop
+# Guia de Uso - Controle de CNDs
 
-## Executar no Python
+Este guia descreve como executar a aplicação desktop, gerar um executável Windows e cuidar dos dados locais do sistema.
+
+## Executar em Ambiente Python
 
 No terminal, dentro da pasta do projeto:
 
 ```powershell
-pip install PySide6 openpyxl
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
 python desktop_app.py
 ```
 
-O sistema cria o banco `cnds.db` automaticamente na primeira execução.
+Na primeira execução, o sistema cria automaticamente o banco `cnds.db` na pasta da aplicação.
 
-## O que esta versão já faz
+## Principais Operações
 
-- Cadastrar CND direto no sistema
-- Editar um cadastro clicando na linha da tabela
-- Excluir uma CND selecionada
-- Buscar por CNPJ ou Razão Social
-- Filtrar por responsável
-- Filtrar por tipo de CND
-- Abrir links clicando na coluna `Link`
-- Calcular status automaticamente:
-  - `Vencida`: vencimento anterior à data atual
-  - `Alerta`: vence em até 30 dias
-  - `Regular`: vence em mais de 30 dias
-- Ordenar automaticamente por prioridade: vencidas, alerta e regulares
-- Avisar ao abrir quando existirem CNDs vencidas ou em alerta
-- Importar planilha Excel preenchida
-- Exportar relatório em Excel
+- Cadastrar CNDs com CNPJ, razão social, UF, tipo, emissão, vencimento, responsável e link.
+- Editar um cadastro selecionando a linha na tabela.
+- Excluir registros selecionados.
+- Pesquisar por CNPJ ou razão social.
+- Filtrar por responsável e tipo de CND.
+- Abrir links diretamente pela tabela.
+- Importar planilhas Excel com dados de CNDs.
+- Exportar relatório atualizado em Excel.
 
-## Gerar executável Windows
+## Regras de Status
 
-Instale as dependências:
+| Status | Regra |
+| --- | --- |
+| Vencida | Data de vencimento anterior à data atual |
+| Alerta | Vencimento em até 30 dias |
+| Regular | Vencimento superior a 30 dias |
+
+## Gerar Executável
+
+Instale as dependências do projeto:
 
 ```powershell
-pip install PySide6 openpyxl pyinstaller
+pip install -r requirements.txt
 ```
 
-Gere o `.exe`:
+Gere o executável:
 
 ```powershell
 pyinstaller --onefile --windowed --name "Controle de CNDs" desktop_app.py
 ```
 
-O executável será criado na pasta `dist`.
+O arquivo final será criado em `dist/Controle de CNDs.exe`.
 
-Na versão executável, o banco `cnds.db` fica na mesma pasta do `.exe`.
+## Dados Locais
 
-## Sobre compartilhamento
+O banco `cnds.db` fica junto da aplicação e pode conter informações sensíveis, como CNPJs, responsáveis e links. Por isso, ele não deve ser enviado ao GitHub.
 
-Se cada pessoa usar o sistema no próprio computador, cada uma terá seu próprio banco `cnds.db`.
-
-Se todas precisarem acessar os mesmos dados, o ideal é usar um banco central. Para uma primeira etapa, dá para colocar o `cnds.db` em uma pasta de rede compartilhada. Para uma versão mais profissional, o melhor caminho é SQL Server ou PostgreSQL.
+Para uso individual, o banco local é suficiente. Para uso por várias pessoas, recomenda-se evoluir a solução para um banco central, como PostgreSQL ou SQL Server.

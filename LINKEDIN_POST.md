@@ -1,23 +1,23 @@
 # Sugestão de Post para LinkedIn
 
-Transformei uma necessidade real do dia a dia em um sistema desktop com Python.
+Transformei uma rotina fiscal recorrente em um sistema desktop com Python.
 
-Criei um Controle de CNDs para substituir o acompanhamento manual em planilhas e facilitar a rotina de consulta, vencimento e organização de certidões.
+O projeto Controle de CNDs nasceu para substituir o acompanhamento manual em planilhas por uma aplicação local, organizada e instalável. A solução permite cadastrar certidões, acompanhar vencimentos, importar planilhas, exportar relatórios e priorizar automaticamente os itens vencidos ou próximos do prazo.
 
-O sistema permite:
+Na prática, o sistema ajuda a reduzir riscos operacionais em processos fiscais e melhora a visibilidade sobre certidões que exigem acompanhamento constante.
 
-- cadastrar CNDs direto na aplicação;
-- importar dados de Excel;
-- exportar relatório atualizado;
-- calcular automaticamente se a CND está vencida, em alerta ou regular;
-- filtrar por CNPJ, responsável e tipo de certidão;
-- abrir links diretamente pela tabela;
-- gerar um executável para Windows.
+Principais recursos:
 
-Tecnologias utilizadas:
+- Cadastro e acompanhamento de CNDs.
+- Cálculo automático de status: vencida, alerta ou regular.
+- Filtros por empresa, responsável e tipo de certidão.
+- Importação e exportação em Excel.
+- Banco local SQLite.
+- Interface desktop em PySide6.
+- Geração de executável Windows com PyInstaller.
 
-Python, PySide6, SQLite, openpyxl e PyInstaller.
+Tecnologias utilizadas: Python, PySide6, SQLite, openpyxl e PyInstaller.
 
-Foi um projeto muito interessante porque conecta programação com uma necessidade operacional bem concreta. A ideia agora é evoluir com instalador, ícone próprio, histórico e talvez uma versão com banco central para múltiplos usuários.
+Esse projeto conecta desenvolvimento de software com uma necessidade real de Tax Technology: transformar controles manuais em processos mais estruturados, rastreáveis e escaláveis.
 
-#Python #Automacao #SQLite #PySide6 #Projetos #Tecnologia #Contabilidade #Fiscal
+#Python #TaxTechnology #AutomacaoFiscal #SQLite #PySide6 #BusinessProcessAutomation #Fiscal #Tecnologia

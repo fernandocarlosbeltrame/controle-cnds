@@ -23,6 +23,8 @@ dist/
 *.sqlite3
 uploads/
 relatorios/
+sistema-nutricional-publicar/
+nutri_desktop_tmp/
 
 # Test / cache
 .pytest_cache/
